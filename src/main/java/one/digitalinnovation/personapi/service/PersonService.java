@@ -23,6 +23,11 @@ public class PersonService {
 
     public MessageResponseDTO createPerson(PersonDTO personDTO) {
         Person personToSave = personMapper.toModel(personDTO);
+        // O POST gera identificadores, inclusive para os telefones do novo cadastro.
+        personToSave.setId(null);
+        if (personToSave.getPhones() != null) {
+            personToSave.getPhones().forEach(phone -> phone.setId(null));
+        }
 
         Person savedPerson = personRepository.save(personToSave);
         return createMessageResponse(savedPerson.getId(), "Created person with ID ");
@@ -50,6 +55,8 @@ public class PersonService {
         verifyIfExists(id);
 
         Person personToUpdate = personMapper.toModel(personDTO);
+        // O identificador da rota é o mesmo que foi verificado no repositório.
+        personToUpdate.setId(id);
 
         Person updatedPerson = personRepository.save(personToUpdate);
         return createMessageResponse(updatedPerson.getId(), "Updated person with ID ");

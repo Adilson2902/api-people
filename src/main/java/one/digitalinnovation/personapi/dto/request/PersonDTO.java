@@ -7,7 +7,9 @@ import lombok.NoArgsConstructor;
 import org.hibernate.validator.constraints.br.CPF;
 
 import javax.validation.Valid;
+import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import java.util.List;
 
@@ -19,15 +21,15 @@ public class PersonDTO {
 
     private Long id;
 
-    @NotEmpty
+    @NotBlank
     @Size(min = 2, max = 100)
     private String firstName;
 
-    @NotEmpty
+    @NotBlank
     @Size(min = 2, max = 100)
     private String lastName;
 
-    @NotEmpty
+    @NotBlank
     @CPF
     private String cpf;
 
@@ -35,5 +37,5 @@ public class PersonDTO {
 
     @Valid
     @NotEmpty
-    private List<PhoneDTO> phones;
+    private List<@NotNull PhoneDTO> phones;
 }

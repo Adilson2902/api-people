@@ -10,6 +10,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import java.time.format.DateTimeParseException;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -27,6 +29,12 @@ import java.util.List;
 public class PersonController {
 
     private PersonService personService;
+
+    @ExceptionHandler(DateTimeParseException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public MessageResponseDTO invalidDate() {
+        return MessageResponseDTO.builder().message("Use uma data válida em dd-MM-aaaa ou aaaa-MM-dd.").build();
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
