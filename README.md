@@ -1,3 +1,29 @@
+# Cadastro de pessoas com Spring Boot
+
+**Java · Spring Boot · Maven**
+
+Projeto da trilha da Digital Innovation One. O fluxo de cadastro passa pelos objetos de entrada, pelo mapeamento de pessoas e telefones e pela camada de persistência.
+
+## Por onde começar
+
+- [src/main/java/one/digitalinnovation/personapi/controller/PersonController.java](./src/main/java/one/digitalinnovation/personapi/controller/PersonController.java)
+- [src/main/java/one/digitalinnovation/personapi/service/PersonService.java](./src/main/java/one/digitalinnovation/personapi/service/PersonService.java)
+- [src/test/java/one/digitalinnovation/personapi/service/PersonServiceTest.java](./src/test/java/one/digitalinnovation/personapi/service/PersonServiceTest.java)
+
+## Execução local
+
+```bash
+sh mvnw test
+```
+
+## Como conferir
+
+Há dois pacotes de aplicação no repositório. Para acompanhar o serviço com DTOs e testes de negócio, use a árvore `one.digitalinnovation.personapi`. Leia os testes junto dos métodos do serviço para comparar entrada e resposta.
+
+---
+
+## Documentação original
+
 <h2>Digital Innovation: Expert class - Desenvolvendo um sistema de gerenciamento de pessoas em API REST com Spring Boot</h2>
 
 Nesta live coding vamos desenvolver um pequeno sistema para o gerenciamento de pessoas de uma empresa através de uma API REST, criada com o Spring Boot.
@@ -36,5 +62,3 @@ São necessários os seguintes pré-requisitos para a execução do projeto dese
 
 
 codigo do projeto dio java spring
-
-
