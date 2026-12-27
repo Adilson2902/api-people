@@ -62,3 +62,13 @@ São necessários os seguintes pré-requisitos para a execução do projeto dese
 
 
 codigo do projeto dio java spring
+
+## Revisão de pessoas
+
+Valide um lote fictício antes de montar as requisições para a API. Consulte os problemas por posição, sem expor os campos no relatório.
+
+Baixe o repositório e abra [o painel local](pessoas/index.html) no navegador. O exemplo já vem preenchido. Use um objeto JSON ou uma lista com firstName, lastName, cpf, birthDate e phones. Datas aceitam DD-MM-AAAA e AAAA-MM-DD. Use **Fixar referência**, altere os parâmetros e clique em **Analisar** para comparar os indicadores.
+
+Até 500 pessoas. A data de referência, a idade mínima e os conflitos entre registros são regras locais de triagem. O cálculo de CPF verifica apenas a estrutura e os dígitos. O arquivo de cenário contém os dados originais. A análise roda localmente e não altera a aplicação. Use dados fictícios. O CSV respeita a busca e a ordenação. O JSON inclui toda a entrada e os parâmetros.
+
+Para testar o cálculo com Node.js 18 ou superior, execute `node --test pessoas/pessoas.test.cjs`.
